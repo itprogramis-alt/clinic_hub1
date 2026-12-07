@@ -1,0 +1,13 @@
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import CategoryViewSet, ClinicViewSet, ScheduleViewSet, ServiceViewSet
+
+router = DefaultRouter()
+router.register(r'categories', CategoryViewSet, basename='category')
+router.register(r'clinics', ClinicViewSet, basename='clinic')
+router.register(r'clinic-schedules', ScheduleViewSet, basename='clinic-schedule')
+router.register(r'services', ServiceViewSet, basename='service')
+
+urlpatterns = [
+    path('', include(router.urls)),
+]
